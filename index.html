@@ -1,1 +1,175 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROE Priority Code Finder</title><style>*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#f3f6ff,#eef3ff);color:#111a33}.wrap{max-width:800px;margin:45px auto;padding:18px}.card{background:white;padding:28px;border-radius:20px;box-shadow:0 12px 35px #23345a18}h1{margin:0 0 8px}.sub{color:#65718a}label{display:block;font-weight:650;margin:15px 0 7px}select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}button{padding:10px 15px;border:1px solid #cbd5e1;border-radius:9px;background:#eef2ff;cursor:pointer;font-weight:650}.result{margin-top:20px;background:#eaf7e5;border-left:6px solid #56a847;padding:20px;border-radius:12px}.code{font-size:34px;font-weight:800}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}</style></head><body><main class="wrap"><section class="card"><h1>ROE Priority Code Finder</h1><p class="sub">Select a category and scenario to find the applicable priority code.</p><label for="category">1. Category</label><select id="category"></select><label for="scenario">2. Scenario</label><select id="scenario" disabled></select><div class="result" id="result" hidden><small>PRIORITY CODE</small><div class="code" id="code"></div><div id="note"></div></div><div class="actions"><button id="reset">Reset</button></div></section></main><script id="app-data" type="application/json">{"HOS":[["Yes with Rates $0","64"],["No with Rates $0","30"],["HOS - Yes, with Orbits and Rates $0","64"],["HOS - No, with Orbits and Rates $0","40"],["HOS - Yes, with UD and Rates $0","70"]],"UD":[["Yes with $0","70"],["UD with Orbits","70"],["0$ - UD","72","Use PC 72 only if mentioned."]],"Orbits":[["RC 30% and below","40"],["RC 31% and above","70"]],"SET":[["OTO","100"],["PKG","105"],["OTO - with additional instruction Super Bowl Bundle","105 for Super Bowl spots; 100 for other sports"],["OTO - with additional instruction Flexible package","105"]],"Trade and Exchange":[["HOS - Yes with $0","Revise"]],"Political":[["Candidate IP/IPE","P74"],["Issue (NCR)","P75"],["Candidate NPE","P80"],["OOW","P74"],["NCR OOW","P75"],["Sports DP code is IPE","P110","Unless otherwise noted."],["Sports DP code is NCR","P105","Unless otherwise noted."],["Sports DP code is NPE","P110","Unless otherwise noted."]]}</script><script>'use strict';const $=id=>document.getElementById(id);const data=JSON.parse($('app-data').textContent);function option(el,t,v=t){el.add(new Option(t,v))}function scenarios(){$('scenario').replaceChildren();const cat=$('category').value;option($('scenario'),cat?'Select a scenario...':'Select a category first...','');$('scenario').disabled=!cat;if(cat)data[cat].forEach((r,i)=>option($('scenario'),r[0],String(i)));$('result').hidden=true}function show(){const i=$('scenario').value,cat=$('category').value;$('result').hidden=i==='';if(i==='')return;const r=data[cat][Number(i)];$('code').textContent=r[1];$('note').textContent=r[2]||'Selected scenario: '+r[0]}option($('category'),'Select a category...','');Object.keys(data).forEach(c=>option($('category'),c));$('category').onchange=scenarios;$('scenario').onchange=show;$('reset').onclick=()=>{$('category').value='';scenarios()};scenarios();</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ROE Priority Code Finder</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          Segoe UI,
+          Arial,
+          sans-serif;
+        background: linear-gradient(135deg, #f3f6ff, #eef3ff);
+        color: #111a33;
+      }
+      .wrap {
+        max-width: 800px;
+        margin: 45px auto;
+        padding: 18px;
+      }
+      .card {
+        background: white;
+        padding: 28px;
+        border-radius: 20px;
+        box-shadow: 0 12px 35px #23345a18;
+      }
+      h1 {
+        margin: 0 0 8px;
+      }
+      .sub {
+        color: #65718a;
+      }
+      label {
+        display: block;
+        font-weight: 650;
+        margin: 15px 0 7px;
+      }
+      select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 9px;
+        font: inherit;
+      }
+      button {
+        padding: 10px 15px;
+        border: 1px solid #cbd5e1;
+        border-radius: 9px;
+        background: #eef2ff;
+        cursor: pointer;
+        font-weight: 650;
+      }
+      .result {
+        margin-top: 20px;
+        background: #eaf7e5;
+        border-left: 6px solid #56a847;
+        padding: 20px;
+        border-radius: 12px;
+      }
+      .code {
+        font-size: 34px;
+        font-weight: 800;
+      }
+      .actions {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin: 16px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card">
+        <h1>ROE Priority Code Finder</h1>
+        <p class="sub">
+          Select a category and scenario to find the applicable priority code.
+        </p>
+        <label for="category">1. Category</label
+        ><select id="category"></select
+        ><label for="scenario">2. Scenario</label
+        ><select id="scenario" disabled></select>
+        <div class="result" id="result" hidden>
+          <small>PRIORITY CODE</small>
+          <div class="code" id="code"></div>
+          <div id="note"></div>
+        </div>
+        <div class="actions"><button id="reset">Reset</button></div>
+      </section>
+    </main>
+    <script id="app-data" type="application/json">
+      {
+        "HOS": [
+          ["Yes with Rates $0", "200"],
+          ["No with Rates $0", "30"],
+          ["HOS - Yes, with Orbits and Rates $0", "64"],
+          ["HOS - No, with Orbits and Rates $0", "40"],
+          ["HOS - Yes, with UD and Rates $0", "70"]
+        ],
+        "UD": [
+          ["Yes with $0", "70"],
+          ["UD with Orbits", "70"],
+          ["0$ - UD", "72", "Use PC 72 only if mentioned."]
+        ],
+        "Orbits": [
+          ["RC 30% and below", "40"],
+          ["RC 31% and above", "70"]
+        ],
+        "SET": [
+          ["OTO", "100"],
+          ["PKG", "105"],
+          [
+            "OTO - with additional instruction Super Bowl Bundle",
+            "105 for Super Bowl spots; 100 for other sports"
+          ],
+          ["OTO - with additional instruction Flexible package", "105"]
+        ],
+        "Trade and Exchange": [["HOS - Yes with $0", "Revise"]],
+        "Political": [
+          ["Candidate IP/IPE", "P74"],
+          ["Issue (NCR)", "P75"],
+          ["Candidate NPE", "P80"],
+          ["OOW", "P74"],
+          ["NCR OOW", "P75"],
+          ["Sports DP code is IPE", "P110", "Unless otherwise noted."],
+          ["Sports DP code is NCR", "P105", "Unless otherwise noted."],
+          ["Sports DP code is NPE", "P110", "Unless otherwise noted."]
+        ]
+      }
+    </script>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const data = JSON.parse($("app-data").textContent);
+      function option(el, t, v = t) {
+        el.add(new Option(t, v));
+      }
+      function scenarios() {
+        $("scenario").replaceChildren();
+        const cat = $("category").value;
+        option(
+          $("scenario"),
+          cat ? "Select a scenario..." : "Select a category first...",
+          "",
+        );
+        $("scenario").disabled = !cat;
+        if (cat)
+          data[cat].forEach((r, i) => option($("scenario"), r[0], String(i)));
+        $("result").hidden = true;
+      }
+      function show() {
+        const i = $("scenario").value,
+          cat = $("category").value;
+        $("result").hidden = i === "";
+        if (i === "") return;
+        const r = data[cat][Number(i)];
+        $("code").textContent = r[1];
+        $("note").textContent = r[2] || "Selected scenario: " + r[0];
+      }
+      option($("category"), "Select a category...", "");
+      Object.keys(data).forEach((c) => option($("category"), c));
+      $("category").onchange = scenarios;
+      $("scenario").onchange = show;
+      $("reset").onclick = () => {
+        $("category").value = "";
+        scenarios();
+      };
+      scenarios();
+    </script>
+  </body>
+</html>
